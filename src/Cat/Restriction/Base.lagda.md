@@ -16,7 +16,7 @@ as they aren't really functions; they're relations! Furthermore,
 we are often interested in *computable* partial functions; this means that
 we can not identify partial functions $A \rightharpoonup B$ with total functions
 $A \to \rm{Maybe}(B)$.[^1] This leaves us with a few possible approaches.
-The most first approach that may come to mind is to encode partial functions
+The first approach that may come to mind is to encode partial functions
 $A \rightharpoonup B$ as total functions from a subobject $X \mono A$.
 Alternatively, we could find some construction that classifies
 partial maps; this is what the naive `Maybe` approach attempted to do.
@@ -59,9 +59,10 @@ record Restriction-category
 ```
 
 We require that $\restrict{(-)}$ satisfies 4 axioms:
+
 - $f\restrict{f} = f$. In $\Par$, this corresponds to the fact that
-$\restrict{f}(x)$ is defined to be $x$ iff $f$ is defined, so
-precomposing with it does nothing.
+  $\restrict{f}(x)$ is defined to be $x$ iff $f$ is defined, so
+  precomposing with it does nothing.
 
 ```agda
   field
@@ -69,9 +70,9 @@ precomposing with it does nothing.
 ```
 
 - $\restrict{f}\restrict{g} = \restrict{g}\restrict{f}$. In $\Par$,
-this falls out of the fact that restriction maps do not modify their
-arguments, and it doesn't matter if $f$ diverges first or $g$ does;
-all that matters is that it diverges!
+  this falls out of the fact that restriction maps do not modify their
+  arguments, and it doesn't matter if $f$ diverges first or $g$ does;
+  all that matters is that it diverges!
 
 ```agda
   field
@@ -79,8 +80,8 @@ all that matters is that it diverges!
 ```
 
 - $\restrict{(g\restrict{f})} = \restrict{g}\restrict{f}$. This axiom
-holds in the $\Par$, as $\restrict{(g\restrict{f})}(x)$ ignores the
-action of $g$ on $x$, and focuses only on its termination.
+  holds in the $\Par$, as $\restrict{(g\restrict{f})}(x)$ ignores the
+  action of $g$ on $x$, and focuses only on its termination.
 
 ```agda
   field
@@ -88,10 +89,10 @@ action of $g$ on $x$, and focuses only on its termination.
 ```
 
 - $\restrict{f} g = g  \restrict{(f g)}$. This is the trickiest of the
-bunch to understand in $\Par$. Note that if we postcompose $g$ with a
-domain map $\restrict{f}$, then we still need to take into account the
-action of $g$; furthermore, its domain of definition needs to be
-restricted to image of $g$.
+  bunch to understand in $\Par$. Note that if we postcompose $g$ with a
+  domain map $\restrict{f}$, then we still need to take into account the
+  action of $g$; furthermore, its domain of definition needs to be
+  restricted to image of $g$.
 
 ```agda
   field
